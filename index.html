@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kdesantiago — Le Grimoire du Marchand</title>
+  <meta name="description" content="Portfolio de Kdesantiago — AI Architect / Tech Lead, PhD en mathématiques appliquées. De la recherche jusqu'à la mise en production.">
+  <meta name="author" content="Kdesantiago">
+  <meta name="theme-color" content="#221d18">
+
+  <!-- Open Graph / réseaux sociaux -->
+  <!-- ⚠️ Remplace l'URL ci-dessous par celle de ta page en ligne
+       (ex. https://<ton-pseudo>.github.io/ ou .../<repo>/) pour les aperçus sociaux. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kdesantiago — Le Grimoire du Marchand">
+  <meta property="og:description" content="Architecte IA / Tech Lead · Doctorat en mathématiques appliquées. De la recherche jusqu'à la mise en production.">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://kdesantiago.github.io/">
+  <meta property="og:image" content="https://kdesantiago.github.io/assets/img/persona-full-neutral.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:image" content="https://kdesantiago.github.io/assets/img/persona-full-neutral.png">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+  <!-- Polices -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Caveat:wght@600;700&family=Spline+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <!-- ============================================================
+       LE GRIMOIRE DU MARCHAND — parchemin déroulé, chaleur partout.
+       Tout le contenu éditable vit dans assets/js/app.js (CONFIG).
+       ============================================================ -->
+  <main id="contenu" class="grimoire" aria-label="Portfolio de Kdesantiago">
+
+    <!-- ===== HERO ===== -->
+    <header class="hero">
+      <div class="hero__grid">
+        <div class="hero__text">
+          <p class="overline" id="hero-overline">CARNET DE BORD · EST. 2026</p>
+          <h1 class="hero__name" id="hero-name">Kdesantiago</h1>
+          <p class="hero__role" id="hero-role">AI Architect / Tech Lead — PhD Applied Mathematics</p>
+          <p class="postit" id="hero-postit">De la recherche jusqu'à la mise en production.</p>
+        </div>
+
+        <!-- Portrait kitsune — easter-egg, masqué par défaut (5ᵉ clic sur le loup) -->
+        <div class="hero__portrait-slot">
+          <button type="button" class="portrait" id="portrait" hidden
+                  aria-label="Portrait kitsune — survole ou clique pour changer d'expression">
+            <span class="portrait__halo" aria-hidden="true"></span>
+            <span class="portrait__shadow" aria-hidden="true"></span>
+            <span class="portrait__face" id="portrait-face" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Ligne du loup : le renard-marchand pixel y marche, cliquable -->
+      <div class="wolf-lane">
+        <span class="wolf-lane__rule" aria-hidden="true"></span>
+        <button type="button" class="wolf" id="wolf" aria-label="Le renard-marchand — clique pour lui parler">
+          <span class="wolf__bubble" id="wolf-bubble" role="status" aria-live="polite" hidden></span>
+          <span class="wolf__sprite" id="wolf-sprite" aria-hidden="true"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ===== LE VOYAGEUR (bio) ===== -->
+    <section class="band band--bio" aria-labelledby="bio-title">
+      <h2 class="section-title section-title--amber" id="bio-title">Le Voyageur</h2>
+      <div class="bio">
+        <span class="bio__drop" aria-hidden="true" id="bio-drop">D</span>
+        <p class="bio__body" id="bio-body"></p>
+      </div>
+    </section>
+
+    <!-- ===== L'INVENTAIRE (compétences) ===== -->
+    <section class="band band--inventory" aria-labelledby="skills-title">
+      <h2 class="section-title section-title--amber" id="skills-title">
+        L'Inventaire <span class="muted-mono">// compétences &amp; stack</span>
+      </h2>
+      <div class="inventory" id="inventory"><!-- groupes injectés par app.js --></div>
+    </section>
+
+    <!-- ===== LA ROUTE DES MARCHANDISES (projets) ===== -->
+    <section class="band band--route" aria-labelledby="projects-title">
+      <div class="band__head">
+        <h2 class="section-title section-title--rose" id="projects-title">La Route des Marchandises</h2>
+        <span class="muted-mono">// le charriot va d'une étape à l'autre — survole un pin, clique pour ouvrir la fiche</span>
+      </div>
+
+      <!-- Carte : route en pointillés + pins + charriot + fiche -->
+      <div class="map" id="map">
+        <svg class="map__route" viewBox="0 0 1000 150" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M60 104 Q120 84 180 84 Q240 92 300 100 Q365 84 430 82 Q495 92 560 100 Q620 82 680 80 Q745 92 810 98 Q870 90 930 86"
+                fill="none" stroke="#cbb892" stroke-width="3" stroke-dasharray="8 8"/>
+        </svg>
+        <div class="map__pins" id="map-pins"><!-- pins injectés --></div>
+        <button type="button" class="cart" id="cart" aria-label="Le charriot du marchand — clique pour ouvrir la fiche de l'étape">
+          <span class="cart__body" aria-hidden="true">
+            <span class="cart__canopy"></span>
+            <span class="cart__chassis"></span>
+            <span class="cart__shaft"></span>
+            <span class="cart__wheel cart__wheel--back"></span>
+            <span class="cart__wheel cart__wheel--front"></span>
+          </span>
+        </button>
+        <div class="fiche" id="fiche" role="dialog" aria-modal="true" aria-label="Fiche de quête" hidden>
+          <div class="fiche__head">
+            <span class="fiche__kicker">FICHE DE QUÊTE</span>
+            <button type="button" class="fiche__close" id="fiche-close" aria-label="Fermer la fiche">✕</button>
+          </div>
+          <h3 class="fiche__title" id="fiche-title"></h3>
+          <div class="fiche__body">
+            <span class="fiche__shot" id="fiche-shot" aria-hidden="true"></span>
+            <p class="fiche__blurb" id="fiche-blurb"></p>
+          </div>
+          <div class="fiche__actions" id="fiche-actions"></div>
+          <span class="fiche__beak" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <!-- Cartes projet (mêmes données que les pins) + animaux pixel qui errent -->
+      <div class="cards-wrap">
+        <div class="critters" id="critters" aria-hidden="true"></div>
+        <div class="cards" id="cards"><!-- cartes injectées --></div>
+      </div>
+    </section>
+
+    <!-- ===== LA ROUTE PARCOURUE + LE REGISTRE ===== -->
+    <section class="band band--ledger" aria-labelledby="journey-title registry-title">
+      <div class="ledger">
+        <div class="ledger__journey">
+          <h2 class="section-title section-title--amber" id="journey-title">La Route parcourue</h2>
+          <ol class="timeline" id="timeline"><!-- jalons injectés --></ol>
+        </div>
+        <div class="ledger__registry">
+          <h2 class="section-title section-title--amber" id="registry-title">
+            Le Registre <span class="muted-mono">// stats GitHub</span>
+          </h2>
+          <div class="contrib" id="contrib" aria-hidden="true"></div>
+          <p class="registry__stats" id="registry-stats"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FOOTER CONTACT ===== -->
+    <footer class="contact" aria-labelledby="contact-title">
+      <div class="contact__inner">
+        <div>
+          <p class="contact__title" id="contact-title">Reprenons la route ensemble</p>
+          <nav class="contact__links" id="contact-links" aria-label="Liens de contact"></nav>
+        </div>
+        <a class="btn-cv" id="btn-cv" href="#">Télécharger le CV</a>
+      </div>
+    </footer>
+  </main>
+
+  <noscript>
+    <p style="text-align:center;font-family:'Spline Sans',sans-serif;padding:18px;color:#6f5226">
+      Ce portfolio s'anime avec JavaScript (le loup, le charriot, les animaux). Active JavaScript pour l'expérience complète.
+    </p>
+  </noscript>
+
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>
