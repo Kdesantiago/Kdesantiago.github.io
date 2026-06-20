@@ -440,7 +440,6 @@ const CONFIG = {
     if (reduceMotion.matches) return; // au repos : on n'ajoute rien (zone propre)
     const wrap = $("critters");
     const meta = [
-      { url: "assets/img/anim-duck.png",     h: 46, x: 25, y: 20, face: 1 },
       { url: "assets/img/anim-rabbit.png",   h: 38, x: 62, y: 52, face: -1 },
       { url: "assets/img/anim-hedgehog.png", h: 27, x: 40, y: 82, face: 1 }
     ];
