@@ -1,4 +1,4 @@
-# Kdesantiago — Le Grimoire du Marchand
+# Kdesantiago —
 
 Portfolio personnel — **site statique**, prêt pour **GitHub Pages**.
 Aucun build, aucune dépendance : ce sont des fichiers HTML/CSS/JS que le navigateur
